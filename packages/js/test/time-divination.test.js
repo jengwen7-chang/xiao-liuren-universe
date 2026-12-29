@@ -1,18 +1,27 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { XiaoLiuRen } = require('../xiao_liu_ren');
+const moduleApi = require('../xiao_liu_ren');
+const { XiaoLiuRen, grid, nineGrid, GRID, NINE_GRID } = moduleApi;
+const packagedData = require('../shared/data.json');
+const canonicalData = require('../../shared/data.json');
 
 const diviner = new XiaoLiuRen();
-
 const nineGridMapping = [
     '大安', '留連', '速喜', '赤口', '小吉', '空亡', '病符', '桃花', '天德'
 ];
 
-test('three-number divination matches the original hand diagram mapping', () => {
+test('numeric grid and three-number divination match the original hand diagram', () => {
+    assert.deepEqual(nineGrid, nineGridMapping);
+    assert.deepEqual(packagedData, canonicalData);
     nineGridMapping.forEach((expected, index) => {
-        const result = diviner.divine(index + 1, 1, 1);
-        assert.equal(result.結論.卦名, expected, `position ${index + 1}`);
+        assert.equal(grid[index + 1].name, expected, `grid position ${index + 1}`);
+        assert.equal(diviner.divine(index + 1, 1, 1).結論.卦名, expected, `divination position ${index + 1}`);
     });
+});
+
+test('legacy GRID and NINE_GRID exports remain available', () => {
+    assert.equal(GRID, grid);
+    assert.equal(NINE_GRID, nineGrid);
 });
 
 test('time divination uses the nine-grid sequence across wraparound', () => {

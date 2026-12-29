@@ -44,14 +44,26 @@ function runCase(array $args): array
     return $result;
 }
 
+$packageData = json_decode(file_get_contents(__DIR__ . '/../data.json'), true);
+$sharedData = json_decode(file_get_contents(__DIR__ . '/../../shared/data.json'), true);
+if ($packageData !== $sharedData) {
+    throw new RuntimeException('PHP package data does not match shared source data.');
+}
+
 $nineGridMapping = [
     '大安', '留連', '速喜', '赤口', '小吉', '空亡', '病符', '桃花', '天德',
 ];
 foreach ($nineGridMapping as $index => $expected) {
-    $result = runCase(['--grid-case', $index + 1]);
+    $position = $index + 1;
+    $gridName = $packageData['grid'][$position]['name'] ?? null;
+    if ($gridName !== $expected) {
+        throw new RuntimeException('Shared grid position ' . $position . ': expected ' . $expected . ', got ' . var_export($gridName, true));
+    }
+
+    $result = runCase(['--grid-case', $position]);
     $actual = $result['結論']['卦名'] ?? null;
     if ($actual !== $expected) {
-        throw new RuntimeException('Grid position ' . ($index + 1) . ': expected ' . $expected . ', got ' . var_export($actual, true));
+        throw new RuntimeException('Grid position ' . $position . ': expected ' . $expected . ', got ' . var_export($actual, true));
     }
 }
 

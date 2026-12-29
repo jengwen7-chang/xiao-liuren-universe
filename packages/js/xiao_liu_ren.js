@@ -3,7 +3,7 @@
  * Node.js 版本
  */
 
-const { grid, gridByName, nineGrid, baseSix } = require('../shared/data');
+const { grid, gridByName, nineGrid, baseSix } = require('./shared/data');
 
 /**
  * 驗證數字是否在有效範圍內
@@ -126,4 +126,13 @@ class XiaoLiuRen {
     }
 }
 
-module.exports = { XiaoLiuRen, grid, nineGrid, baseSix };
+module.exports = {
+    XiaoLiuRen,
+    grid,
+    gridByName,
+    nineGrid,
+    baseSix,
+    GRID: grid,
+    NINE_GRID: nineGrid,
+    BASE_SIX: baseSix
+};

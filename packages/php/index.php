@@ -6,7 +6,7 @@
 
 header('Content-Type: application/json');
 
-$sharedDataPath = __DIR__ . '/../shared/data.json';
+$sharedDataPath = __DIR__ . '/data.json';
 $sharedData = json_decode(file_get_contents($sharedDataPath), true);
 
 $grid = [];

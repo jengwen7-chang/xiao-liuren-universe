@@ -12,15 +12,17 @@ require('ts-node').register({
     }
 });
 
-const { divine, divineByTime } = require('../../core/divine.ts');
+const { divine, divineByTime, GRID, NINE_GRID } = require('../../core/divine.ts');
 const nineGridMapping = [
     '大安', '留連', '速喜', '赤口', '小吉', '空亡', '病符', '桃花', '天德'
 ];
 
-test('three-number divination matches the original hand diagram mapping', () => {
+test('shared numeric GRID and three-number divination match the hand diagram', () => {
+    assert.deepEqual(NINE_GRID, nineGridMapping);
     nineGridMapping.forEach((expected, index) => {
+        assert.equal(GRID[index + 1].name, expected, `grid position ${index + 1}`);
         const result = divine(index + 1, 1, 1);
-        assert.equal(result.結論.卦名, expected, `position ${index + 1}`);
+        assert.equal(result.結論.卦名, expected, `divination position ${index + 1}`);
     });
 });
 

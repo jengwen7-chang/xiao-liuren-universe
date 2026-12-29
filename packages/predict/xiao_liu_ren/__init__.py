@@ -4,11 +4,15 @@
 一個簡易的中國傳統占卜工具
 """
 
-import sys
-import os
+import json
+from pathlib import Path
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "shared"))
-from data import GRID, NINE_GRID, BASE_SIX
+with Path(__file__).with_name("data.json").open(encoding="utf-8") as data_file:
+    _DATA = json.load(data_file)
+
+GRID = {int(key): value for key, value in _DATA["grid"].items()}
+NINE_GRID = _DATA["nineGrid"]
+BASE_SIX = _DATA["baseSix"]
 
 __version__ = "1.2.0"
 __author__ = "Alex Family"

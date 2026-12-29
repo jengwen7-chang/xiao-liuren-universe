@@ -2,12 +2,14 @@
   "name": "xiao-liuren-ts",
   "version": "1.2.0",
   "description": "小六壬預測系統 - TypeScript 版本",
-  "main": "dist/index.js",
+  "main": "dist/ts/src/index.js",
+  "files": ["dist", "README.md"],
   "scripts": {
     "dev": "npx ts-node src/index.ts",
     "build": "npx tsc src/index.ts --outDir dist --module commonjs --target es2020 --esModuleInterop --moduleResolution node --resolveJsonModule --skipLibCheck",
+    "prepack": "npm run build",
     "test": "node --test",
-    "start": "node dist/index.js"
+    "start": "node dist/ts/src/index.js"
   },
   "dependencies": {
     "fastify": "^4.25.0"
