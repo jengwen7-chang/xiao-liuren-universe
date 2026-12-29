@@ -6,7 +6,7 @@
 
 header('Content-Type: application/json');
 
-$sharedDataPath = __DIR__ . '/../shared/data.json';
+$sharedDataPath = __DIR__ . '/data.json';
 $sharedData = json_decode(file_get_contents($sharedDataPath), true);
 
 $grid = [];
@@ -72,15 +72,16 @@ function divine($n1, $n2, $n3, $gridByName, $nineGrid) {
     ];
 }
 
-function divineByTime($month, $day, $hour, $baseSix, $gridByName) {
+function divineByTime($month, $day, $hour, $nineGrid, $gridByName) {
     // 輸入驗證
     validateNumber($month, 'month', 1, 12);
     validateNumber($day, 'day', 1, 30);
     validateNumber($hour, 'hour', 1, 12);
 
-    $idx = ($month + $day + $hour - 3) % 6;
-    if ($idx < 0) $idx += 6;
-    $result = $baseSix[$idx];
+    $startIdx = ($month - 1) % 9;
+    $step2Idx = ($startIdx + $day - 1) % 9;
+    $idx = ($step2Idx + $hour - 1) % 9;
+    $result = $nineGrid[$idx];
     $info = $gridByName[$result];
     
     return [
@@ -129,7 +130,7 @@ try {
         $month = (int)$_GET['month'];
         $day = (int)$_GET['day'];
         $hour = (int)$_GET['hour'];
-        echo json_encode(divineByTime($month, $day, $hour, $baseSix, $gridByName), JSON_UNESCAPED_UNICODE);
+        echo json_encode(divineByTime($month, $day, $hour, $nineGrid, $gridByName), JSON_UNESCAPED_UNICODE);
     } elseif ($path === '/random' || $path === '/random/') {
         echo json_encode(random($gridByName, $nineGrid), JSON_UNESCAPED_UNICODE);
     } else {

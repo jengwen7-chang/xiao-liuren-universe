@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 )
 
@@ -15,6 +16,14 @@ func loadSharedData() (map[string]map[string]string, []string, []string) {
 	sharedPath := filepath.Join(filepath.Dir(exePath), "..", "shared", "data.json")
 	if _, err := os.Stat(sharedPath); os.IsNotExist(err) {
 		sharedPath = filepath.Join("packages", "shared", "data.json")
+	}
+	if _, err := os.Stat(sharedPath); os.IsNotExist(err) {
+		if _, sourceFile, _, ok := runtime.Caller(0); ok {
+			sourceSharedPath := filepath.Join(filepath.Dir(sourceFile), "..", "shared", "data.json")
+			if _, err := os.Stat(sourceSharedPath); err == nil {
+				sharedPath = sourceSharedPath
+			}
+		}
 	}
 
 	data, err := os.ReadFile(sharedPath)
@@ -180,11 +189,10 @@ func divine(n1, n2, n3 int) map[string]interface{} {
 }
 
 func divineByTime(month, day, hour int) map[string]interface{} {
-	idx := (month + day + hour - 3) % 6
-	if idx < 0 {
-		idx += 6
-	}
-	result := baseSix[idx]
+	startIdx := (month - 1) % 9
+	step2Idx := (startIdx + day - 1) % 9
+	idx := (step2Idx + hour - 1) % 9
+	result := nineGrid[idx]
 
 	// 使用映射快速查找
 	info := gridByName[result]

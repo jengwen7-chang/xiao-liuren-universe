@@ -4,11 +4,15 @@
 一個簡易的中國傳統占卜工具
 """
 
-import sys
-import os
+import json
+from pathlib import Path
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "shared"))
-from data import GRID, NINE_GRID, BASE_SIX
+with Path(__file__).with_name("data.json").open(encoding="utf-8") as data_file:
+    _DATA = json.load(data_file)
+
+GRID = {int(key): value for key, value in _DATA["grid"].items()}
+NINE_GRID = _DATA["nineGrid"]
+BASE_SIX = _DATA["baseSix"]
 
 __version__ = "1.2.0"
 __author__ = "Alex Family"
@@ -75,14 +79,14 @@ class XiaoLiuRen:
         """
         self._validate_time_params(month, day, hour)
 
-        start_idx = (month - 1) % 6
-        start = self.BASE_SIX[start_idx]
+        start_idx = (month - 1) % 9
+        start = self.NINE_GRID[start_idx]
 
-        step2_idx = (start_idx + day - 1) % 6
-        step2 = self.BASE_SIX[step2_idx]
+        step2_idx = (start_idx + day - 1) % 9
+        step2 = self.NINE_GRID[step2_idx]
 
-        final_idx = (step2_idx + hour - 1) % 6
-        final = self.BASE_SIX[final_idx]
+        final_idx = (step2_idx + hour - 1) % 9
+        final = self.NINE_GRID[final_idx]
 
         return self._build_result(
             final, f"月={month}, 日={day}, 時={hour}", start, step2

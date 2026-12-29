@@ -113,16 +113,14 @@ export function divineByTime(month: number, day: number, hour: number): DivineRe
     validateNumber(day, 'day', 1, 30);
     validateNumber(hour, 'hour', 1, 12);
 
-    const startIdx = (month - 1) % 6;
-    const start = BASE_SIX[startIdx];
+    const startIdx = (month - 1) % 9;
+    const start = NINE_GRID[startIdx];
 
-    let step2Idx = (startIdx + day - 1) % 6;
-    if (step2Idx < 0) step2Idx += 6;
-    const step2 = BASE_SIX[step2Idx];
+    const step2Idx = (startIdx + day - 1) % 9;
+    const step2 = NINE_GRID[step2Idx];
 
-    let finalIdx = (step2Idx + hour - 1) % 6;
-    if (finalIdx < 0) finalIdx += 6;
-    const final = BASE_SIX[finalIdx];
+    const finalIdx = (step2Idx + hour - 1) % 9;
+    const final = NINE_GRID[finalIdx];
 
     return buildResult(final, '時間起卜', `月=${month}, 日=${day}, 時=${hour}`, start, step2);
 }

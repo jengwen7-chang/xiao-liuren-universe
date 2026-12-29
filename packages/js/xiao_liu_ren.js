@@ -3,7 +3,7 @@
  * Node.js 版本
  */
 
-const { grid, gridByName, nineGrid, baseSix } = require('../shared/data');
+const { grid, gridByName, nineGrid, baseSix } = require('./shared/data');
 
 /**
  * 驗證數字是否在有效範圍內
@@ -56,16 +56,14 @@ class XiaoLiuRen {
         validateNumber(day, 'day', 1, 30);
         validateNumber(hour, 'hour', 1, 12);
 
-        const startIdx = (month - 1) % 6;
-        const start = baseSix[startIdx];
+        const startIdx = (month - 1) % 9;
+        const start = nineGrid[startIdx];
 
-        let step2Idx = (startIdx + day - 1) % 6;
-        if (step2Idx < 0) step2Idx += 6;
-        const step2 = baseSix[step2Idx];
+        const step2Idx = (startIdx + day - 1) % 9;
+        const step2 = nineGrid[step2Idx];
 
-        let finalIdx = (step2Idx + hour - 1) % 6;
-        if (finalIdx < 0) finalIdx += 6;
-        const final = baseSix[finalIdx];
+        const finalIdx = (step2Idx + hour - 1) % 9;
+        const final = nineGrid[finalIdx];
 
         return this._buildResult(final, `月=${month}, 日=${day}, 時=${hour}`, start, step2);
     }
@@ -128,4 +126,13 @@ class XiaoLiuRen {
     }
 }
 
-module.exports = { XiaoLiuRen, grid, nineGrid, baseSix };
+module.exports = {
+    XiaoLiuRen,
+    grid,
+    gridByName,
+    nineGrid,
+    baseSix,
+    GRID: grid,
+    NINE_GRID: nineGrid,
+    BASE_SIX: baseSix
+};
