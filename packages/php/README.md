@@ -1,15 +1,14 @@
-# 小六壬預測系統 (Xiao Liu Ren Divination)
+# 小六壬預測系統（PHP）
 
-PHP 版本的中國傳統占卜工具。
+本套件實作本倉庫的專案九宮版。請參閱[截圖原稿逐字稿](../../docs/nine-palace-manuscript.md)及[九宮版規則、差異與補充界線](../../docs/nine-palace-method.md)。
 
-## 安裝
+## 執行
 
 ```bash
-# 直接運行
 php -S localhost:3008 index.php
 ```
 
-或上傳到任何 PHP 伺服器。
+也可部署至 PHP 伺服器。
 
 ## API 接口
 

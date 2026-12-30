@@ -1,6 +1,6 @@
-# 小六壬預測系統 (Xiao Liu Ren Divination)
+# 小六壬預測系統（TypeScript）
 
-TypeScript 版本的中國傳統占卜工具。
+本套件實作本倉庫的專案九宮版。請參閱[截圖原稿逐字稿](../../docs/nine-palace-manuscript.md)及[九宮版規則、差異與補充界線](../../docs/nine-palace-method.md)。
 
 ## 安裝
 
